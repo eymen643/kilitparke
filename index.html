@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aslan Kilit Parke</title>
-<meta name="claude:search" content="Kayseri için 3D kilit parke taşı web sitesi. Ziyaretçi parke modelini, rengini ve taşlardaki yazıyı seçip 3D zemini döndürür, döşeme katmanlarını ve kalınlıkları 3D inceler, telefon veya WhatsApp ile teklif ister.">
+<meta name="description" content="Kayseri’de kilit parke taşı satışı ve döşemesi: bahçe, kaldırım, otopark ve yollar. Model ve rengi 3D görün, WhatsApp’tan teklif alın. 0553 523 39 39">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>">
+<meta name="claude:search" content="Kayseri için 3D kilit parke taşı web sitesi. Ziyaretçi parke modelini, rengini ve taşlardaki yazıyı seçip 3D zemini döndürür, döşeme katmanlarını ve kalınlıkları 3D inceler, m² hesaplar, sık sorulanları okur, telefon veya WhatsApp ile teklif ister.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eceef0;--card:#fff;--ink:#1b2026;--mut:#545d67;--line:#cfd4da;--acc:#f5b400}
@@ -42,16 +44,25 @@ li{margin-bottom:10px}
 input{font:inherit;padding:9px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:160px}
 footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--mut)}
 .foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--card)}
-.foto{max-width:760px}
+.foto{max-width:960px}
 .v3{height:300px;margin-bottom:8px;border-radius:8px;background:linear-gradient(var(--card),var(--line));overflow:hidden;cursor:grab;touch-action:pan-y}
 .v3+p{color:var(--mut);margin-bottom:24px}
-@media(max-width:880px){nav{display:none}}
+.foto img{cursor:zoom-in}
+dialog{border:0;padding:0;margin:auto;background:none;max-width:92vw}
+dialog img{display:block;width:min(92vw,700px);max-height:88vh;object-fit:contain}
+dialog::backdrop{background:#000d}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;padding:12px 20px;border-radius:30px;background:#25d366;color:#08240f;font-weight:600;box-shadow:0 4px 14px #0006}
+details{background:var(--card);border-radius:4px;padding:14px 16px;margin-bottom:10px;max-width:70ch}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--mut)}
+footer{padding-bottom:84px}
+@media(max-width:940px){html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 108px)}header{flex-wrap:wrap;row-gap:6px}nav{order:3;width:100%;overflow-x:auto;white-space:nowrap}}
 </style>
 </head>
 <body>
 <header>
 <a class="logo" href="#top">Aslan Kilit Parke</a>
-<nav><a href="#fotograflar">Ustalarımız çalışıyor</a><a href="#modeller">Modeller</a><a href="#doseme">Döşeme</a><a href="#iletisim">İletişim</a></nav>
+<nav><a href="#fotograflar">Ustalarımız çalışıyor</a><a href="#modeller">Modeller</a><a href="#doseme">Döşeme</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></nav>
 <a class="btn main" href="tel:+905535233939">Hemen ara</a>
 </header>
 
@@ -70,6 +81,7 @@ footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--mut)}
 <div class="grid foto">
 <img src="https://www.kayserikilitparketasi.com.tr/upload/galeri/20260325135321_5d0e0980.webp" alt="Kilit parke taşı fotoğrafı 1" loading="lazy">
 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThsuS9oZYPtFczeo7I_-hID1y3vMOQyyW5G7zN-9kp7A&amp;s=10" alt="Kilit parke taşı fotoğrafı 2" loading="lazy">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9RdIxzLxzdAO1hFmBDoYF-d9dty94vWY5Y76qETEAAw&amp;s=10" alt="Kilit parke taşı fotoğrafı 3" loading="lazy">
 </div>
 </section>
 
@@ -99,9 +111,18 @@ footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--mut)}
 </div>
 </section>
 
+<section id="sss">
+<h2>Sık sorulanlar</h2>
+<details><summary>Kilit parke mi, beton zemin mi?</summary><p>Kilit parke sökülüp yeniden döşenebilir. Boru veya kablo arızasında yalnızca o bölüm açılır ve taşlar geri konur.</p></details>
+<details><summary>Döşendikten sonra ne zaman kullanılır?</summary><p>Sıkıştırma ve derz dolgusu bitince, beton gibi priz beklemeden kullanılabilir.</p></details>
+<details><summary>Taşların arasından ot çıkar mı?</summary><p>Derzler iyi doldurulursa azalır. Ara ara derz kumu takviyesi yapmak yardımcı olur.</p></details>
+<details><summary>Fiyat neye göre değişir?</summary><p>Alanın büyüklüğü, taşın modeli, rengi ve kalınlığı ile zeminin hazırlık ihtiyacı fiyatı belirler.</p></details>
+</section>
+
 <section id="iletisim">
 <h2>Teklif isteyin</h2>
 <p>Alanın büyüklüğünü yazın; seçtiğiniz model ve renk mesaja eklensin.</p>
+<div class="row"><input id="en" inputmode="decimal" placeholder="En (m)" aria-label="En, metre"><input id="boy" inputmode="decimal" placeholder="Boy (m)" aria-label="Boy, metre"><span id="hesap" role="status"></span></div>
 <div class="row">
 <input id="m2" type="number" min="1" placeholder="Alan (m²)" aria-label="Alan, metrekare">
 <a class="btn main" id="wa" target="_blank" rel="noopener">WhatsApp’tan teklif iste</a>
@@ -110,6 +131,8 @@ footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--mut)}
 </section>
 <footer>Aslan Kilit Parke</footer>
 
+<a class="fab" id="fab" href="https://wa.me/905535233939" target="_blank" rel="noopener">WhatsApp</a>
+<dialog id="big" aria-label="Büyük fotoğraf"><img alt="Büyütülmüş fotoğraf"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const MODELS=[
@@ -120,7 +143,7 @@ const MODELS=[
 const COLORS=[['Gri','#9d9c97'],['Antrasit','#505254'],['Siyah','#303133'],['Beyaz','#d9d5cb'],['Bej','#c6af8d'],['Sarı','#c79a3d'],['Turuncu','#bb6a36'],['Kırmızı','#9c4535'],['Bordo','#6d2f34'],['Kahverengi','#704f39'],['Yeşil','#5b724f'],['Mavi','#4d6883'],['Mor','#6b597a'],['Pembe','#b58088']];
 const $=id=>document.getElementById(id);
 let model=0,color='#505254',cname='Antrasit',draw=null;
-function wa(){const m=$('m2').value,y=$('yazi').value.trim();$('wa').href='https://wa.me/905535233939?text='+encodeURIComponent(`Merhaba, ${MODELS[model][0]} model, ${cname} renk kilit parke için teklif almak istiyorum.`+(m?` Alan: ${m} m².`:'')+(y&&y.toLocaleUpperCase('tr')!=='ASLAN'?` Taşlara “${y}” yazılsın.`:''))}
+function wa(){const m=$('m2').value,y=$('yazi').value.trim();$('wa').href='https://wa.me/905535233939?text='+encodeURIComponent(`Merhaba, ${MODELS[model][0]} model, ${cname} renk kilit parke için teklif almak istiyorum.`+(m?` Alan: ${m} m².`:'')+(y&&y.toLocaleUpperCase('tr')!=='ASLAN'?` Taşlara “${y}” yazılsın.`:''));$('fab').href=$('wa').href}
 const why=i=>`<h3>Neden ${MODELS[i][0].toLocaleLowerCase('tr')}?</h3><p>${MODELS[i][1]}</p>`;
 function pick(m,hex,name,rebuild){
  model=m;color=hex;cname=name;
@@ -143,6 +166,10 @@ own.oninput=()=>pick(model,own.value,'özel '+own.value,false);$('colors').appen
 $('tc').onchange=()=>draw&&draw(false);
 $('again').onclick=()=>draw&&draw(true);
 $('m2').oninput=wa;
+const num=id=>parseFloat($(id).value.replace(',','.'))||0;
+$('en').oninput=$('boy').oninput=()=>{const a=Math.round(num('en')*num('boy')*10)/10;$('m2').value=a||'';$('hesap').textContent=a?`${a.toLocaleString('tr')} m². Kesim payıyla yaklaşık ${Math.ceil(a*1.05)} m² taş gerekir.`:'';wa()};
+document.querySelectorAll('.foto img').forEach(i=>i.onclick=()=>{$('big').firstElementChild.src=i.src;$('big').showModal()});
+$('big').onclick=()=>$('big').close();
 
 try{
 const el=$('stage'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});
