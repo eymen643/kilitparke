@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aslan Kilit Parke</title>
-<meta name="claude:search" content="Kayseri için 3D kilit parke taşı web sitesi. Ziyaretçi parke modelini ve rengini seçip 3D zemini döndürür, döşeme aşamalarını okur, telefon veya WhatsApp ile teklif ister.">
+<meta name="claude:search" content="Kayseri için 3D kilit parke taşı web sitesi. Ziyaretçi parke modelini, rengini ve taşlardaki yazıyı seçip 3D zemini döndürür, döşeme katmanlarını ve kalınlıkları 3D inceler, telefon veya WhatsApp ile teklif ister.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eceef0;--card:#fff;--ink:#1b2026;--mut:#545d67;--line:#cfd4da;--acc:#f5b400}
@@ -43,6 +43,8 @@ input{font:inherit;padding:9px;border-radius:4px;border:1px solid var(--line);ba
 footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--mut)}
 .foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--card)}
 .foto{max-width:760px}
+.v3{height:300px;margin-bottom:8px;border-radius:8px;background:linear-gradient(var(--card),var(--line));overflow:hidden;cursor:grab;touch-action:pan-y}
+.v3+p{color:var(--mut);margin-bottom:24px}
 @media(max-width:880px){nav{display:none}}
 </style>
 </head>
@@ -59,7 +61,7 @@ footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--mut)}
 <div id="stage" role="img" aria-label="Seçilen kilit parke modelinin 3D görünümü"></div>
 <div class="row" id="models"></div>
 <div class="row" id="colors"></div>
-<div class="row"><label>Yazı rengi <select id="tc"></select></label><button id="again">Tekrar diz</button><a class="btn main" href="#iletisim">Bu parke için teklif al</a></div>
+<div class="row"><label>Taşlardaki yazı <input id="yazi" maxlength="12" value="ASLAN"></label><label>Yazı rengi <select id="tc"></select></label><button id="again">Tekrar diz</button><a class="btn main" href="#iletisim">Bu parke için teklif al</a></div>
 <div class="card" id="info" aria-live="polite"></div>
 </section>
 
@@ -78,6 +80,8 @@ footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--mut)}
 
 <section id="doseme">
 <h2>Nasıl döşüyoruz?</h2>
+<div class="v3" id="layers" role="img" aria-label="Döşeme katmanlarının 3D kesiti"></div>
+<p>Alttan üste: toprak, mıcır, kum yatağı, kilit parke ve bordür. Döndürmek için sürükleyin.</p>
 <ol>
 <li><b>Keşif ve ölçü:</b> Alan ölçülür, eğim ve su akışı planlanır.</li>
 <li><b>Zemin hazırlığı:</b> Toprak tesviye edilir, mıcır serilip sıkıştırılır.</li>
@@ -86,6 +90,8 @@ footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--mut)}
 <li><b>Bitiriş:</b> Derz kumu doldurulur, kompaktörle oturtulur.</li>
 </ol>
 <h2>Hangi kalınlık?</h2>
+<div class="v3" id="thick" role="img" aria-label="6, 8 ve 10 santimetrelik taşların 3D görünümü"></div>
+<p>Soldan sağa 6, 8 ve 10 cm; yukarıda seçtiğiniz model ve renkte.</p>
 <div class="grid">
 <div class="card"><h3>6 cm</h3><p>Bahçe, yaya yolu ve kaldırım.</p></div>
 <div class="card"><h3>8 cm</h3><p>Otopark ve araç yolu.</p></div>
@@ -114,7 +120,7 @@ const MODELS=[
 const COLORS=[['Gri','#9d9c97'],['Antrasit','#505254'],['Siyah','#303133'],['Beyaz','#d9d5cb'],['Bej','#c6af8d'],['Sarı','#c79a3d'],['Turuncu','#bb6a36'],['Kırmızı','#9c4535'],['Bordo','#6d2f34'],['Kahverengi','#704f39'],['Yeşil','#5b724f'],['Mavi','#4d6883'],['Mor','#6b597a'],['Pembe','#b58088']];
 const $=id=>document.getElementById(id);
 let model=0,color='#505254',cname='Antrasit',draw=null;
-function wa(){const m=$('m2').value;$('wa').href='https://wa.me/905535233939?text='+encodeURIComponent(`Merhaba, ${MODELS[model][0]} model, ${cname} renk kilit parke için teklif almak istiyorum.`+(m?` Alan: ${m} m².`:''))}
+function wa(){const m=$('m2').value,y=$('yazi').value.trim();$('wa').href='https://wa.me/905535233939?text='+encodeURIComponent(`Merhaba, ${MODELS[model][0]} model, ${cname} renk kilit parke için teklif almak istiyorum.`+(m?` Alan: ${m} m².`:'')+(y&&y.toLocaleUpperCase('tr')!=='ASLAN'?` Taşlara “${y}” yazılsın.`:''))}
 const why=i=>`<h3>Neden ${MODELS[i][0].toLocaleLowerCase('tr')}?</h3><p>${MODELS[i][1]}</p>`;
 function pick(m,hex,name,rebuild){
  model=m;color=hex;cname=name;
@@ -193,20 +199,34 @@ const layout=m=>{
 };
 const G=new THREE.Group();S.add(G);let t0=0;
 const lum=c=>c.r*.3+c.g*.59+c.b*.11;
-// ASLAN: zemine gömülü, tek renk küp taş işleme ve ince şeritler
-const FONT={A:[14,17,17,31,17,17,17],S:[15,16,16,14,1,1,30],L:[16,16,16,16,16,16,31],N:[17,25,25,21,19,19,17]},K=.28,cells=[];
-for(let c=0;c<33;c++)for(let r=0;r<11;r++){
- const l=c-2,row=r-2,ch='ASLAN'[Math.floor(l/6)];
- const on=!c||!r||c===32||r===10||(ch&&l%6<5&&row>=0&&row<7&&(FONT[ch][row]>>(4-l%6)&1));
- cells.push({x:(c-16)*K,z:(r-5)*K,on,d:2+c*.065});
-}
-const RX=X-.42,RZ=Z-.42;
+// Taşlara yazı: 5x7 nokta harfler (her satır 32'lik tabanda)
+const F={A:'ehhvhhh',B:'uhhuhhu',C:'ehggghe',D:'uhhhhhu',E:'vgguggv',F:'vgguggg',G:'ehgnhhf',H:'hhhvhhh',I:'e44444e',J:'72222ic',K:'hikokih',L:'ggggggv',M:'hrllhhh',N:'hppljjh',O:'ehhhhhe',P:'uhhuggg',Q:'ehhhlid',R:'uhhukih',S:'fgge11u',T:'v444444',U:'hhhhhhe',V:'hhhhha4',W:'hhhllla',X:'hha4ahh',Y:'hha4444',Z:'v1248gv',
+0:'ehjlphe',1:'4c4444e',2:'eh1248v',3:'v2421he',4:'26aiv22',5:'vgu11he',6:'68guhhe',7:'v124888',8:'ehhehhe',9:'ehhf12c',' ':'0000000','-':'000v000','.':'00000cc','!':'4444404'};
+// Türkçe harfler: [temel harf, üst işaret, alt işaret]
+const TR={'Ç':['C',0,4],'Ğ':['G',14,0],'İ':['I',4,0],'Ö':['O',10,0],'Ş':['S',0,4],'Ü':['U',10,0]};
+const bits=(ch,row)=>{const[b,up,down]=TR[ch]||[ch,0,0];return row===0?up:row===8?down:parseInt(F[b][row-1],32)};
+const K=.28,MAX=1200,strips=[],RX=X-.42,RZ=Z-.42;
 [[-RX,-RZ,RX,-RZ],[RX,-RZ,RX,RZ],[RX,RZ,-RX,RZ],[-RX,RZ,-RX,-RZ]].forEach(([x0,z0,x1,z1])=>{
  const n=Math.round(Math.hypot(x1-x0,z1-z0)/K);
- for(let i=0;i<n;i++){const x=x0+(x1-x0)*i/n;cells.push({x,z:z0+(z1-z0)*i/n,on:1,d:(x+X)/(2*X)*2.4})}
+ for(let i=0;i<n;i++){const x=x0+(x1-x0)*i/n;strips.push({x,z:z0+(z1-z0)*i/n,on:1,d:(x+X)/(2*X)*2.4})}
 });
-const I=new THREE.InstancedMesh(rect(K,K).rotateX(-Math.PI/2),std({map:concrete,bumpMap:concrete,bumpScale:.015}),cells.length),dummy=new THREE.Object3D();
+let cells=[];
+const I=new THREE.InstancedMesh(rect(K,K).rotateX(-Math.PI/2),std({map:concrete,bumpMap:concrete,bumpScale:.015}),MAX),dummy=new THREE.Object3D();
+for(let i=0;i<MAX;i++)I.setColorAt(i,new THREE.Color());
 I.receiveShadow=true;I.frustumCulled=false;S.add(I);
+const write=()=>{
+ const t=[...$('yazi').value.toLocaleUpperCase('tr')].filter(c=>F[c]||TR[c]).join('').trim().slice(0,12);
+ const cols=t.length*6+3,k=Math.min(K,10/cols);
+ cells=[...strips];
+ if(t)for(let c=0;c<cols;c++)for(let r=0;r<13;r++){
+  const l=c-2,ch=t[Math.floor(l/6)],row=r-2;
+  const on=!c||!r||c===cols-1||r===12||!!(ch&&l%6<5&&row>=0&&row<9&&bits(ch,row)>>(4-l%6)&1);
+  cells.push({x:(c-(cols-1)/2)*k,z:(r-6)*k,on,s:k/K,d:2+c/cols*2.1});
+ }
+ I.count=cells.length;
+};
+write();
+$('yazi').oninput=()=>{write();draw(false);wa()};
 draw=rebuild=>{
  const base=new THREE.Color(color),txt=$('tc').value,auto=lum(base)<.5?'#ece5d3':'#2b2f34';
  const ink=new THREE.Color(txt&&txt!==color?txt:auto),tmp=new THREE.Color();
@@ -232,13 +252,45 @@ addEventListener('resize',size);size();
 R.setAnimationLoop(now=>{
  const t=(now-t0)/1000,ease=d=>still?1:Math.min(Math.max((t-d)*3,0),1);
  G.children.forEach(o=>{const k=ease(o.userData.d),u=(1-k)**2;o.position.y=o.userData.h+u*.9;o.rotation.x=-Math.PI/2+u*.5;o.visible=k>0});
- cells.forEach((c,i)=>{const k=ease(c.d);dummy.position.set(c.x,.015+(1-k)**2*.9,c.z);dummy.scale.setScalar(k>0?1:0);dummy.updateMatrix();I.setMatrixAt(i,dummy.matrix)});
+ cells.forEach((c,i)=>{const k=ease(c.d);dummy.position.set(c.x,.015+(1-k)**2*.9,c.z);const v=k>0?c.s||1:0;dummy.scale.set(v,v?1:0,v);dummy.updateMatrix();I.setMatrixAt(i,dummy.matrix)});
  joint.position.y=(still?1:Math.min(Math.max((t-4.3)/1.2,0),1))*.375;
  I.instanceMatrix.needsUpdate=true;
  if(drag===null)off*=.985;
  const a=off+(still?0:Math.sin(now*.00035)*.16),d=Math.max(15.5,19/C.aspect);
  C.position.set(Math.sin(a)*d*.62,d*.78,Math.cos(a)*d*.62);C.lookAt(0,0,-.8);
  R.render(S,C);
+});
+// Küçük 3D sahneler: döşeme katmanları ve taş kalınlıkları
+const mini=(id,pos,build)=>{
+ const el=$(id),r3=new THREE.WebGLRenderer({antialias:true,alpha:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100),g=new THREE.Group(),lamp=new THREE.DirectionalLight(0xffffff,.6);
+ r3.setPixelRatio(Math.min(devicePixelRatio,2));el.append(r3.domElement);lamp.position.set(-3,6,4);sc.add(g,lamp,new THREE.HemisphereLight(0xffffff,0x665544,.75));
+ const tick=build(g);let spin=0,wd=0;
+ el.onpointermove=e=>{if(e.buttons)spin+=e.movementX*.01};
+ r3.setAnimationLoop(now=>{
+  const b=el.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
+  if(b.width!==wd){wd=b.width;r3.setSize(wd,b.height);cam.aspect=wd/b.height;cam.updateProjectionMatrix();const f=Math.max(1,1.6/cam.aspect);cam.position.set(...pos.map(v=>v*f));cam.lookAt(0,0,0)}
+  tick(still?0:now/1000,spin);r3.render(sc,cam)});
+};
+mini('layers',[4.5,3.5,7],g=>{
+ const slab=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ const parts=[['#6f5036',.7],['#8b8984',.55],['#cbb07c',.3]].map(([c,h],i)=>{const o=slab(4,h,3,std({map:noise(c,.5,9000,i===1?1:3)}));g.add(o);return[o,h]});
+ const top=new THREE.Group(),pm=std({map:concrete});g.add(top);parts.push([top,.3]);
+ for(let j=0;j<6;j++)(j%2?[-1.8,-1.2,-.4,.4,1.2,1.8]:[-1.6,-.8,0,.8,1.6]).forEach(x=>{const o=slab(Math.abs(x)===1.8?.38:.78,.3,.48,pm);o.position.set(x,0,-1.25+j*.5);top.add(o)});
+ const curb=slab(.3,.7,3,std({color:0xc4c2bc,map:concrete}));curb.position.set(2.17,-.1,0);top.add(curb);
+ return(t,spin)=>{
+  const gap=still?.4:(1-Math.cos(t*.9))*.28;let y=-1.6;
+  parts.forEach(([o,h],i)=>{o.position.y=y+h/2+i*gap;y+=h});
+  pm.color.set(color);g.rotation.y=spin+Math.sin(t*.3)*.5;
+ };
+});
+mini('thick',[0,2.4,5],g=>{
+ const m=std({map:concrete});
+ const items=[.6,.8,1].map((h,i)=>{const o=new THREE.Mesh(new THREE.BufferGeometry(),m),q=new THREE.Group();o.rotation.x=-Math.PI/2;o.scale.set(.85,.85,h/.45);q.position.set((i-1)*1.9,-.5,0);q.add(o);g.add(q);return[q,o]});
+ let cur=-1;
+ return(t,spin)=>{
+  if(cur!==model){cur=model;const geo=layout(model)[0];items[0][1].geometry.dispose();items.forEach(([,o])=>o.geometry=geo)}
+  m.color.set(color);items.forEach(([q])=>q.rotation.y=spin+t*.6);
+ };
 });
 }catch(e){$('stage').textContent='3D görünüm bu cihazda açılamadı.'}
 pick(0,color,cname,true);
